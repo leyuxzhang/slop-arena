@@ -5,7 +5,7 @@ and pick the one that looks more horribly AI-made. See [PLAN.md](PLAN.md) for th
 
 Current state:
 - **Screenshot pipeline** (`pipeline/`): done. 95 hand-picked sites.
-- **Website** (`web/`): v1 works on this computer (ranking, game, site pages, reports). Not online yet.
+- **Website** (`web/`): v1 online (ranking, game with rounds, site pages, reports, English/French).
 
 ---
 
@@ -148,10 +148,17 @@ npx wrangler d1 execute slop-arena --remote --command "UPDATE sites SET hidden =
 ```
 (Use `--local` instead of `--remote` for the copy on your computer.)
 
-### Putting it online (not done yet)
-1. Create a free Cloudflare account, then `npx wrangler login`.
-2. `npx wrangler d1 create slop-arena` and paste the printed `database_id` into `wrangler.jsonc`.
-3. `npm run db:migrate:remote` then `npm run db:seed:remote`.
-4. `npx wrangler secret put VOTE_SECRET` (any long random text: it signs the vote tickets).
-5. `npm run deploy` → the site is live at `https://slop-arena.<your-account>.workers.dev`.
-Later: connect the GitHub repository in the Cloudflare dashboard so every push deploys automatically, and add a domain (~€10/year).
+### Online version
+Live at **https://slop-arena.38bg.workers.dev** (Cloudflare free plan, database in Western Europe).
+
+**Publishing an update** after changing the code, from `web\`:
+```powershell
+npm run deploy
+```
+**Changing the set of sites online**: run `pipeline\05_export_to_web.py`, then `npm run deploy` (new screenshots) and `npm run db:seed:remote` (database).
+
+The online database is separate from the local one: votes cast on your computer never go online.
+The vote-signing secret (`VOTE_SECRET`) is stored only on Cloudflare. To replace it: `npx wrangler secret put VOTE_SECRET`.
+
+Later: put the code on GitHub and connect it in the Cloudflare dashboard so every push deploys automatically,
+and add your own domain (~€10/year) to replace the workers.dev address.

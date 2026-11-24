@@ -15,8 +15,8 @@
     {
       "binding": "DB",
       "database_name": "slop-arena",
-      // replaced by the real id when the database is created on Cloudflare
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // id of the database created on Cloudflare (Western Europe)
+      "database_id": "84b155a0-543b-4261-b7e9-ebb24bfce571",
       "migrations_dir": "migrations"
     }
   ],
