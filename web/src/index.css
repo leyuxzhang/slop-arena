@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* The look: a self-aware "vibe-coded AI startup" style.
+   Inter font, Lucide icons, purple-to-pink gradients, glow, glass header,
+   emoji everywhere. Yes, our own pipeline would flag this site. That's the joke. */
+
+/* dark mode is switched by a "dark" class on <html> (see index.html + ThemeToggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-burst: burst 0.9s ease-out forwards;
+  --animate-shimmer: shimmer 3s linear infinite;
+
+  @keyframes pop {
+    from { transform: scale(0.4) rotate(-6deg); opacity: 0; }
+    to { transform: scale(1) rotate(-3deg); opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.05); }
+  }
+  @keyframes burst {
+    from { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+    to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot)); opacity: 0; }
+  }
+  @keyframes shimmer {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
+  }
+}
+
+:root { --surface: #ffffff; color-scheme: light; }
+.dark { --surface: #18181b; color-scheme: dark; }
+
+html { background: #ffffff; }
+html.dark { background: #09090b; }
+body { @apply bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100; }
+
+/* the famous gradient text */
+@utility text-gradient {
+  @apply bg-linear-to-r from-violet-600 via-fuchsia-500 to-orange-400 bg-clip-text text-transparent;
+    background-size: 200% auto;
+}
+
+@utility text-gradient-animated {
+  @apply text-gradient animate-shimmer;
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold text-white
+      bg-linear-to-r from-violet-600 via-fuchsia-600 to-pink-500 shadow-lg shadow-fuchsia-500/30
+      transition hover:shadow-xl hover:shadow-fuchsia-500/40 hover:brightness-110 active:scale-[0.98]
+      disabled:opacity-50 disabled:pointer-events-none;
+  &:focus-visible { @apply outline-2 outline-offset-2 outline-fuchsia-500; }
+}
+
+@utility btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white/70 px-4 py-2.5
+      font-medium text-zinc-700 backdrop-blur transition hover:bg-zinc-50 hover:text-zinc-900 active:scale-[0.98]
+      disabled:opacity-50 disabled:pointer-events-none
+      dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white;
+  &:focus-visible { @apply outline-2 outline-offset-2 outline-fuchsia-500; }
+}
+
+@utility card {
+  @apply rounded-2xl border border-zinc-200/80 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60;
+}
+
+@utility card-hover {
+  @apply transition duration-200 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-lg hover:shadow-violet-500/10
+      dark:hover:border-violet-500/50;
+}
+
+/* 1px gradient border, the premium feel */
+@utility gradient-border {
+  border: 1px solid transparent;
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      linear-gradient(135deg, #8b5cf6, #d946ef, #fb923c) border-box;
+}
+
+@utility pill {
+  @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium;
+}
+
+@utility pill-zinc {
+  @apply pill border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-300;
+}
+
+@utility pill-violet {
+  @apply pill border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300;
+}
+
+@utility pill-amber {
+  @apply pill border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300;
+}
+
+@utility pill-emerald {
+  @apply pill border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300;
+}
+
+@utility pill-pink {
+  @apply pill border-pink-200 bg-pink-50 text-pink-700 dark:border-pink-500/30 dark:bg-pink-500/10 dark:text-pink-300;
+}
+
+@utility kbd {
+  @apply inline-flex min-w-6 items-center justify-center rounded-md border border-zinc-300 border-b-2 bg-white px-1.5
+      font-mono text-[11px] text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300;
+}
+
+/* dotted grid that fades out at the edges */
+@utility bg-dots {
+  background-image: radial-gradient(circle, rgb(113 113 122 / 0.25) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+}
+
+@utility contender {
+  &:focus-visible { @apply outline-2 outline-offset-2 outline-fuchsia-500; }
+}

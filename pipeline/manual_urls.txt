@@ -1,0 +1,3 @@
+# Sites you find by hand (search engines, Product Hunt, Reddit...).
+# One URL per line. Lines starting with # are ignored.
+# These are always scored and screenshotted, whatever their score.
